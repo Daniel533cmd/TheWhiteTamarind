@@ -1,0 +1,938 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>The White Tamarind — Apartment Rentals</title>
+
+  <meta name="description" content="The White Tamarind — comfortable apartments with pool, 24/7 CCTV and affordable pricing. Book now via WhatsApp." />
+
+  <style>
+
+    :root{
+
+      --accent:#1f6feb;
+
+      --muted:#6b7280;
+
+      --bg:#fafafa;
+
+      --card:#ffffff;
+
+      --radius:12px;
+
+      --max-width:1100px;
+
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+
+      margin:0;
+
+      background: linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+
+      color:#0f1724;
+
+      -webkit-font-smoothing:antialiased;
+
+      -moz-osx-font-smoothing:grayscale;
+
+      line-height:1.4;
+
+    }
+
+    .container{
+
+      max-width:var(--max-width);
+
+      margin:28px auto;
+
+      padding:16px;
+
+    }
+
+    /* Header */
+
+    header{
+
+      display:flex;
+
+      align-items:center;
+
+      gap:16px;
+
+      justify-content:space-between;
+
+      margin-bottom:18px;
+
+    }
+
+    .brand{
+
+      display:flex;
+
+      align-items:center;
+
+      gap:12px;
+
+    }
+
+    .brand img{
+
+      height:56px;
+
+      width:56px;
+
+      object-fit:cover;
+
+      border-radius:10px;
+
+      box-shadow: 0 6px 18px rgba(15,23,36,0.06);
+
+      background:#fff;
+
+    }
+
+    .brand h1{
+
+      margin:0;
+
+      font-size:20px;
+
+      letter-spacing:0.2px;
+
+    }
+
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    /* Hero */
+
+    .hero{
+
+      display:flex;
+
+      gap:20px;
+
+      align-items:center;
+
+      background:linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));
+
+      padding:22px;
+
+      border-radius:var(--radius);
+
+      box-shadow: 0 6px 18px rgba(15,23,36,0.04);
+
+      margin-bottom:22px;
+
+    }
+
+    .hero-left{
+
+      flex:1;
+
+    }
+
+    .hero-right{
+
+      width:320px;
+
+      max-width:40%;
+
+      border-radius:10px;
+
+      overflow:hidden;
+
+      box-shadow: 0 8px 30px rgba(15,23,36,0.06);
+
+    }
+
+    .hero h2{
+
+      margin:0 0 8px 0;
+
+      font-size:22px;
+
+    }
+
+    .hero p{margin:0 0 14px 0;color:var(--muted)}
+
+    .badges{display:flex;gap:8px;flex-wrap:wrap}
+
+    .badge{
+
+      display:inline-flex;
+
+      gap:8px;
+
+      align-items:center;
+
+      padding:8px 10px;
+
+      border-radius:999px;
+
+      background:#ffffff;
+
+      font-size:13px;
+
+      box-shadow: 0 4px 10px rgba(15,23,36,0.04);
+
+    }
+
+    /* Rooms grid */
+
+    .rooms{
+
+      display:grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap:16px;
+
+      margin-bottom:20px;
+
+    }
+
+    .card{
+
+      background:var(--card);
+
+      border-radius:12px;
+
+      overflow:hidden;
+
+      box-shadow: 0 8px 20px rgba(15,23,36,0.04);
+
+      display:flex;
+
+      flex-direction:column;
+
+    }
+
+    .card img{
+
+      width:100%;
+
+      height:180px;
+
+      object-fit:cover;
+
+      display:block;
+
+    }
+
+    .card-body{
+
+      padding:12px;
+
+      display:flex;
+
+      flex-direction:column;
+
+      gap:10px;
+
+      flex:1;
+
+    }
+
+    .card h3{margin:0;font-size:16px}
+
+    .features{font-size:13px;color:var(--muted);margin-top:2px}
+
+    .price-row{
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      margin-top:auto;
+
+    }
+
+    .price{font-weight:600}
+
+    .btn{
+
+      display:inline-flex;
+
+      align-items:center;
+
+      gap:8px;
+
+      padding:10px 12px;
+
+      border-radius:10px;
+
+      cursor:pointer;
+
+      border:none;
+
+      font-weight:600;
+
+      background:var(--accent);
+
+      color:#fff;
+
+      text-decoration:none;
+
+    }
+
+    .btn-outline{
+
+      background:transparent;
+
+      border:1px solid #e6eefc;
+
+      color:var(--accent);
+
+      font-weight:600;
+
+      padding:8px 12px;
+
+      border-radius:10px;
+
+      text-decoration:none;
+
+    }
+
+    /* Facilities and about */
+
+    .two-col{
+
+      display:grid;
+
+      grid-template-columns: 1fr 360px;
+
+      gap:16px;
+
+      margin-bottom:22px;
+
+    }
+
+    .facilities{
+
+      background:var(--card);
+
+      padding:14px;
+
+      border-radius:12px;
+
+      box-shadow: 0 8px 20px rgba(15,23,36,0.04);
+
+    }
+
+    .facilities ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+    .facilities li{display:flex;gap:10px;align-items:center;font-size:14px;color:#0f1724}
+
+    .small{
+
+      font-size:13px;color:var(--muted)
+
+    }
+
+    /* Contact floating bar for mobile */
+
+    .contact-bar{
+
+      position:fixed;
+
+      right:16px;
+
+      bottom:16px;
+
+      display:flex;
+
+      flex-direction:column;
+
+      gap:10px;
+
+      z-index:999;
+
+    }
+
+    .contact-fab{
+
+      width:56px;
+
+      height:56px;
+
+      border-radius:999px;
+
+      display:inline-flex;
+
+      align-items:center;
+
+      justify-content:center;
+
+      box-shadow: 0 8px 20px rgba(15,23,36,0.12);
+
+      background:#fff;
+
+      text-decoration:none;
+
+      color:var(--accent);
+
+      font-weight:700;
+
+      border: none;
+
+    }
+
+    .contact-label{
+
+      display:none;
+
+      background:#fff;
+
+      padding:8px 10px;
+
+      border-radius:10px;
+
+      box-shadow: 0 8px 20px rgba(15,23,36,0.08);
+
+      font-size:13px;
+
+      color:#000;
+
+    }
+
+    /* Footer */
+
+    footer{
+
+      margin-top:26px;
+
+      text-align:center;
+
+      color:var(--muted);
+
+      font-size:13px;
+
+      padding:20px 8px;
+
+    }
+
+    /* Responsive */
+
+    @media (max-width:980px){
+
+      .rooms{grid-template-columns: repeat(2, 1fr);}
+
+      .two-col{grid-template-columns: 1fr 280px;}
+
+      .hero-right{display:none}
+
+    }
+
+    @media (max-width:640px){
+
+      .container{padding:12px;margin:12px}
+
+      header{gap:8px}
+
+      .brand img{height:48px;width:48px}
+
+      .rooms{grid-template-columns: 1fr;}
+
+      .two-col{grid-template-columns:1fr}
+
+      .hero{flex-direction:column;align-items:flex-start}
+
+      .hero-right{display:none}
+
+      .contact-label{display:none}
+
+      .contact-bar{right:12px;bottom:12px}
+
+      .contact-fab{width:52px;height:52px}
+
+    }
+
+    /* Modal for image preview */
+
+    .modal{
+
+      position:fixed;
+
+      inset:0;
+
+      display:none;
+
+      align-items:center;
+
+      justify-content:center;
+
+      background:rgba(2,6,23,0.6);
+
+      z-index:9999;
+
+    }
+
+    .modal img{
+
+      max-width:94%;
+
+      max-height:86%;
+
+      border-radius:10px;
+
+      box-shadow: 0 16px 60px rgba(0,0,0,0.6);
+
+    }
+
+    .close-x{
+
+      position:absolute;
+
+      top:20px;
+
+      right:20px;
+
+      background:#fff;
+
+      width:40px;height:40px;border-radius:8px;border:none;font-weight:700;
+
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);cursor:pointer;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+
+      <div class="brand">
+
+        <!-- Replace src with your final logo link if needed -->
+
+        <img src="https://i.ibb.co/4n13LXqM/IMG-20251016-WA0023.jpg" alt="The White Tamarind logo" style="width: 120px; height:auto;"/>
+
+        <div>
+
+          <h1>The White Tamarind</h1>
+
+          <p>Comfort • Security • Affordable</p>
+
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+
+        <a class="btn-outline" href="tel:+2348102362268">Call</a>
+
+        <a class="btn" href="https://wa.me/2348102362268?text=Hello%20The%20White%20Tamarind%2C%20I%20want%20to%20book%20a%20room">WhatsApp</a>
+
+      </div>
+
+    </header>
+
+    <section class="hero" aria-label="Intro">
+
+      <div class="hero-left">
+
+        <h2>Modern apartments to rest, relax and feel safe.</h2>
+
+        <p>Swimming pool • 24/7 CCTV • Quiet, secure location • Affordable pricing. Browse rooms below and click <strong>Book Now</strong> — you'll be redirected to WhatsApp to finish your booking.</p>
+
+        <div class="badges" style="margin-top:12px">
+
+          <div class="badge">🏊 Swimming pool</div>
+
+          <div class="badge">🔒 24/7 CCTV</div>
+
+          <div class="badge">🛏 Quiet & Comfortable</div>
+
+          <div class="badge">📍 Secure location</div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+
+        <!-- hero image; replace with property photo if available -->
+
+        <img src="https://picsum.photos/640/420?random=12" alt="The White Tamarind apartment view"/>
+
+      </div>
+
+    </section>
+
+    <section>
+
+      <h3 style="margin:4px 0 12px 0">Available Rooms & Apartments</h3>
+
+      <div class="rooms" id="rooms">
+
+        <!-- Room Card 1 -->
+
+        <article class="card">
+
+          <img 
+
+  src="https://i.ibb.co/wNnXk4kr/20251123-225825-COLLAGE.jpg" 
+
+  alt="One-Bedroom Apartment"
+
+  loading="lazy"
+
+  onclick="openModal(this.src)"
+
+  style="width:100%; height:auto; object-fit:cover;">
+          <div class="card-body">
+
+            <h3>APARTMENT 1</h3>
+
+            <div class="features">1 bed • Private bathroom • 35 sqm</div>
+
+            <div class="small">Includes free WiFi, daily cleaning (optional), and access to the pool.</div>
+
+            <div class="price-row">
+
+              <div>
+
+                <div class="price">₦60,000 / month</div>
+
+                <div class="small">WhatsApp</div>
+
+              </div>
+
+              <div>
+
+                <a class="btn" href="#" onclick="bookWhatsApp(event,'WHITE TAMARIND')">Book Now</a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- Room Card 2 -->
+
+        <article class="card">
+
+          <img 
+
+  src="https://i.ibb.co/gLqwxZNJ/20251123-230108-COLLAGE.jpg"
+
+  alt="Deluxe Room with pool view"
+
+  loading="lazy"
+
+  onclick="openModal(this.src)"
+
+  style="width:100%; height:auto; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h3>APARTMENT 2</h3>
+
+            <div class="features">Wardrope • Shower • 30 sqm</div>
+
+            <div class="small">Great for single occupants or couples. Quiet section of the property.</div>
+
+            <div class="price-row">
+
+              <div>
+
+                <div class="price">₦35,000 / Day</div>
+
+                <div class="small">Short and long stays available</div>
+
+              </div>
+
+              <div>
+
+                <a class="btn" href="#" onclick="bookWhatsApp(CRANBERRY)">Book Now</a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- Room Card 3 -->
+
+        <article class="card">
+
+        <img src="https://i.ibb.co/p6P3HBQr/20251123-225211-COLLAGE.jpg"
+
+     alt="The White Tamarind apartment view"
+
+     style="width:100%; height:auto; object-fit:cover;">
+          <div class="card-body">
+
+            <h3>APARTMENT 3</h3>
+
+            <div class="features">1 bed • Living room</div>
+
+            <div class="small">Family-friendly layout with good ventilation and natural light.</div>
+
+            <div class="price-row">
+
+              <div>
+
+                <div class="price">₦35,000 / Day</div>
+
+                <div class="small">Fully furnished options available</div>
+
+              </div>
+
+              <div>
+
+                <a class="btn" href="#" onclick="bookWhatsApp(event,'One-Bedroom Apartment')">Book Now</a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- Room Card 4 -->
+
+        <article class="card">
+
+        <img src="https://i.ibb.co/6c6mBcf3/20251125-131150-COLLAGE.jpg"
+
+     alt="The White Tamarind apartment view"
+
+     style="width:100%; height:auto; object-fit:cover;">
+          <div class="card-body">
+
+            <h3>APARTMENT 4</h3>
+
+            <div class="features">1 bed • Living room</div>
+
+            <div class="small">Family-friendly layout with good ventilation and natural light.</div>
+
+            <div class="price-row">
+
+              <div>
+
+                <div class="price">₦35,000 / Day</div>
+
+                <div class="small">Fully furnished options available</div>
+
+              </div>
+
+              <div>
+
+                <a class="btn" href="#" onclick="bookWhatsApp(event,'One-Bedroom Apartment')">Book Now</a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- Add more cards as needed -->
+
+      </div>
+
+    </section>
+
+    <section style="margin-top:18px">
+
+      <div class="two-col">
+
+        <div class="facilities" aria-labelledby="facTitle">
+
+          <h3 id="facTitle">Facilities & Security</h3>
+
+          <p class="small">Everything selected to make your stay comfortable and safe.</p>
+
+          <ul>
+
+            <li>🏊 Swimming pool — Clean, maintained weekly</li>
+
+            <li>📹 24/7 CCTV — Monitored</li>
+
+            <li>🔑 Secure entry — Gate + security personnel</li>
+
+            <li>🧺 Laundry service — Optional</li>
+
+            <li>📶 Free WiFi — In common areas</li>
+
+            <li>🅿️ Parking — On-site</li>
+
+          </ul>
+
+          <div style="margin-top:12px">
+
+            <h4 style="margin:8px 0 6px 0">Why choose us?</h4>
+
+            <p class="small">The White Tamarind Apartment prioritizes safety and calm. Our pricing is competitive and we are flexible to negotiate directly on WhatsApp before confirming bookings.</p>
+
+          </div>
+
+        </div>
+
+        <aside style="background:var(--card);padding:14px;border-radius:12px;box-shadow: 0 8px 20px rgba(15,23,36,0.04);">
+
+          <h4>Contact & Quick Links</h4>
+
+          <p class="small">Chat with us immediately to reserve a room or ask questions.</p>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+
+            <a class="btn" href="https://wa.me/2348102362268?text=Hello%20The%20White%20Tamarind%2C%20I%20want%20to%20book%20a%20room">WhatsApp Chat</a>
+
+            <a class="btn-outline" href="tel:+2348102362268">Call +234 810 236 2268</a>
+
+            <a class="btn-outline" href="https://www.instagram.com/thewhitetamarind?igsh=YTVkdHVwMTV6cDlj" target="_blank" rel="noopener">Instagram</a>
+
+          </div>
+
+          <div style="margin-top:12px">
+
+            <strong>Location</strong>
+
+            <div class="small">591 David jemibewon crescent Abuja-Secure residential area — full address provided after WhatsApp inquiry.</div>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+    <footer>
+
+      © <span id="year"></span> The White Tamarind — Built for peace of mind. <span class="small">Contact: +234 810 236 2268</span>
+
+    </footer>
+
+  </div>
+
+  <!-- Floating contact buttons -->
+
+  <div class="contact-bar" aria-hidden="true">
+
+    <a class="contact-fab" href="https://wa.me/2348102362268?text=Hello%20The%20White%20Tamarind%2C%20I%20want%20to%20book%20a%20room" title="WhatsApp">
+
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 .01 5.37.01 12c0 2.11.55 4.16 1.6 5.98L0 24l6.2-1.58A11.94 11.94 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.24-6.18-3.48-8.52z" fill="currentColor"/></svg>
+
+    </a>
+
+    <a class="contact-fab" href="tel:+2348102362268" title="Call">
+
+      📞
+
+    </a>
+
+  </div>
+
+  <!-- Image preview modal -->
+
+  <div id="modal" class="modal" onclick="closeModal(event)">
+
+    <button class="close-x" onclick="closeModal(event)">✕</button>
+
+    <img id="modalImg" src="" alt="preview">
+
+  </div>
+
+  <script>
+
+    // Update footer year
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // WhatsApp booking function
+
+    // Note: number used is Nigeria international format (drop the leading 0, add +234)
+
+    const whatsappNumber = '2348102362268';
+
+    function bookWhatsApp(e, roomName){
+
+      // prevent link default
+
+      e.preventDefault && e.preventDefault();
+
+      // prefill message
+
+      const message = encodeURIComponent(`Hello The White Tamarind, I would like to book: ${roomName}. Please help me with availability and price.`);
+
+      const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+      // open in new tab/window to be safe on desktop and mobile
+
+      window.open(url, '_blank');
+
+    }
+
+    // Simple modal for image preview
+
+    function openModal(src){
+
+      const modal = document.getElementById('modal');
+
+      const img = document.getElementById('modalImg');
+
+      img.src = src;
+
+      modal.style.display = 'flex';
+
+      document.body.style.overflow = 'hidden';
+
+    }
+
+    function closeModal(e){
+
+      if(e) e.stopPropagation && e.stopPropagation();
+
+      const modal = document.getElementById('modal');
+
+      modal.style.display = 'none';
+
+      document.getElementById('modalImg').src = '';
+
+      document.body.style.overflow = '';
+
+    }
+
+    // Accessibility: close modal with Escape
+
+    document.addEventListener('keydown', function(ev){
+
+      if(ev.key === 'Escape'){
+
+        closeModal();
+
+      }
+
+    });
+
+  </script>
+
+</body>
+
+</html>
